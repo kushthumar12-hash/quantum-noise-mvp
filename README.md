@@ -28,12 +28,12 @@ Using local gate folding (`CX → CX(CX·CX)^k`), I extrapolated back to the unp
 
 | `p_2q` | Unmitigated (`s=1`) | Linear ZNE | Richardson ZNE | Exponential ZNE |
 | :---: | :---: | :---: | :---: | :---: |
-| 0.02 | `[val]` | `[val]` | `[val]` | `[val]` |
-| 0.05 | `[val]` | `[val]` | `[val]` | `[val]` |
-| 0.08 | `[val]` | `[val]` | `[val]` | `[val]` |
-| 0.12 | `[val]` | `[val]` | `[val]` | `[val]` |
+| 0.02 | 0.9580 | 0.9665 | 0.9773 | 0.9660 |
+| 0.05 | 0.9380 | 0.9575 | 0.9604 | 0.9599 |
+| 0.08 | 0.9258 | 0.9504 | 0.9728 | 0.9631 |
+| 0.12 | 0.8997 | 0.9375 | 0.9458 | 0.9515 |
 
-*What stood out:* Under depolarizing noise, **exponential ZNE** tracks the true physical decay better than linear or Richardson extrapolation as `p_2q` grows—and gate folding **cannot** extrapolate away readout error (`p_ro = 0.02`), since readout happens once at measurement regardless of how many CNOTs you fold.
+*What stood out:* All three ZNE methods recovered significant signal (at `p_2q = 0.12`, **Exponential ZNE** recovered **0.9515** vs. **0.8997** unmitigated), while **Richardson extrapolation** was more sensitive to shot-noise variance (jumping to **0.9728** at `p_2q = 0.08`). Notably, every curve plateaus below `1.00` (~`0.96`) because gate folding **cannot** extrapolate away **readout error** (`p_ro = 0.02`), which happens once at measurement regardless of how many CNOTs you fold.
 
 ## Files
 - `noise_mvp.py` — initial baseline + `bell_state_noise_mvp.png`, `cnot_depth_decay.png`
