@@ -1,5 +1,8 @@
 # quantum-noise-mvp
 
+> I simulated depolarizing and readout noise on a Bell state in Qiskit Aer, caught a default transpiler bug (`optimization_level=1`) that was silently deleting `CX · CX` identity pairs, and built Zero-Noise Extrapolation (ZNE) from scratch. At `p_2q = 0.12`, exponential ZNE lifted correct-parity accuracy from `0.8997` to `0.9515`, though gate folding cannot remove the readout-error floor.
+>
+> **[Read the full write-up on Quantum Data Diaries](https://quantumdatadiaries.substack.com/p/quantum-data-diaries-1?r=90n156&utm_campaign=post&utm_medium=web&showWelcomeOnShare=true)**
 I built this repo to move past just reading about quantum noise and actually measure how an entangled Bell state $|\Phi^+\rangle = \frac{|00\rangle + |11\rangle}{\sqrt{2}}$ breaks down under realistic errors—and then test how well we can mitigate it from scratch using **Zero-Noise Extrapolation (ZNE)**.
 
 Everything runs locally in Qiskit Aer with depolarizing gate noise and symmetric readout error.
